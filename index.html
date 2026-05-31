@@ -1,0 +1,22 @@
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Connect to our FastAPI server
+        const ws = new WebSocket("ws://localhost:8000/ws");
+
+        // When a message arrives from the server
+        ws.onmessage = (event) => {
+          const statusText = document.getElementById("statusText");
+          statusText.className = event.data === "on" ? "on" : "off";
+          console.log("Class set to", statusText.className);
+        };
+
+        function toggle() {
+          const current = document.getElementById("statusText").className;
+          const nextStatus = current === "on" ? "off" : "on";
+          // Send the new status to the server
+          ws.send(nextStatus);
+        }
+
+        document.getElementById("toggle").addEventListener("click", toggle);
+      });
+    </script>
